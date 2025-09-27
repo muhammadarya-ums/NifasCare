@@ -1,0 +1,21 @@
+
+.site-header{position:sticky;top:0;background:rgba(255,255,255,0.9);backdrop-filter:blur(6px);z-index:40;border-bottom:1px solid rgba(31,41,55,0.04)}
+.header-inner{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{font-weight:800;color:var(--pink-500);font-size:1.125rem}
+.hamburger{display:inline-flex;flex-direction:column;gap:4px;padding:8px;border-radius:10px;background:transparent;border:1px solid rgba(31,41,55,0.04)}
+.hamburger span{width:20px;height:2px;background:var(--pink-500);display:block;border-radius:2px}
+.main-nav{display:none;gap:12px}
+@media(min-width:760px){ .hamburger{display:none} .main-nav{display:flex} }
+
+.hero{padding-top:22px;padding-bottom:22px}
+.pink-hero{background:linear-gradient(180deg, var(--pink-50), rgba(255,255,255,0.4));border-radius:18px;padding:18px}
+.hero-card{display:flex;gap:18px;align-items:center; background:linear-gradient(180deg, rgba(255,255,255,0.8), var(--card));padding:18px;border-radius:18px;box-shadow:var(--shadow)}
+.hero-left{flex:1}
+.hero-right{flex:0 0 240px;text-align:center}
+.lead{color:var(--muted);margin-top:6px}
+.cta-row{display:flex;gap:10px;margin-top:16px}
+
+@media(max-width:759px){
+  .hero-card{flex-direction:column}
+  .hero-right{order:-1;width:100%;display:flex;justify-content:center}
+}

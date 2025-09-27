@@ -1,0 +1,124 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NifasCare — Mockup (Index) — Pink & Friendly</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/indexmockup.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">NifasCare</a>
+      <button id="menuToggle" class="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <a href="#">Beranda</a>
+        <a href="#">Fitur</a>
+        <a href="#form">Input</a>
+        <a href="#about">Tentang</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container pink-hero">
+      <div class="hero-card slide-up">
+        <div class="hero-left">
+          <span class="badge">Gratis • Mudah</span>
+          <h1>Selamat datang di NifasCare</h1>
+          <p class="lead">Catat dan pantau rekam medis pasien nifas dengan cepat. Tampilan ramah, cocok untuk tenaga kesehatan dan pasien.</p>
+
+          <div class="cta-row">
+            <a class="btn primary" href="#form">Mulai Input</a>
+            <a class="btn ghost" href="#about">Pelajari</a>
+          </div>
+
+          <div class="features-row">
+            <div class="feature">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.18)"/></svg>
+              <small>Form cepat</small>
+            </div>
+            <div class="feature">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="rgba(255,255,255,0.18)"/></svg>
+              <small>Responsive</small>
+            </div>
+            <div class="feature">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M4 12h16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="rgba(255,255,255,0.6)"/></svg>
+              <small>Ramah pasien</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right shimmer">
+          <!-- friendly illustrative card -->
+          <div class="mock-illustration">
+            <svg width="220" height="220" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration">
+              <defs>
+                <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ffd7e9"/><stop offset="1" stop-color="#ffd0f2"/></linearGradient>
+              </defs>
+              <rect x="10" y="10" width="200" height="200" rx="24" fill="url(#g)"/>
+              <circle cx="110" cy="80" r="34" fill="#fff"/>
+              <rect x="56" y="130" width="108" height="14" rx="7" fill="#fff"/>
+              <rect x="74" y="154" width="72" height="10" rx="6" fill="#fff"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- quick actions -->
+<section class="quick-actions">
+  <a href="pemantauan.html" class="action-card">
+    <div class="icon">❤</div>
+    <div class="title">Isi Pemantauan</div>
+    <div class="desc">Catat gejala & tanda vital</div>
+  </a>
+
+  <a href="reminder.html" class="action-card">
+    <div class="icon">⏰</div>
+    <div class="title">Pengingat</div>
+    <div class="desc">Jadwal kontrol & obat</div>
+  </a>
+
+  <a href="edukasi.html" class="action-card">
+    <div class="icon">📚</div>
+    <div class="title">Edukasi</div>
+    <div class="desc">Tips perawatan nifas</div>
+  </a>
+
+  <a href="#" class="action-card" onclick="alert('Fitur kontak bidan akan tersedia')">
+    <div class="icon">📞</div>
+    <div class="title">Kontak Bidan</div>
+    <div class="desc">Hubungi tenaga kesehatan</div>
+  </a>
+</section> <!-- recent entries -->
+
+<section class="recent-entries">
+  <h3>Catatan Terbaru</h3>
+  <div id="notes" class="notes-list">
+  </div>
+</section>
+
+    <section id="about" class="container about">
+      <h2 class="section-title">Tentang</h2>
+      <p>Mockup ini menampilkan versi 'colorful & friendly' dengan warna pink & putih — fokus pada keterbacaan dan keramahan pasien.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>&copy; NifasCare — mockup</small>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

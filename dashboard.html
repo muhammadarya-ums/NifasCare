@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard — NifasCare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <header class="bg-white shadow sticky top-0 z-10">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button id="menuBtn" class="p-2 rounded-md hover:bg-gray-100" aria-label="menu">☰</button>
+        <div>
+          <div class="text-lg font-semibold text-pink-600">NifasCare</div>
+          <div class="text-xs text-gray-400">Halo, Ibu — semoga sehat selalu</div>
+        </div>
+      </div>
+      <a href="riwayat.html" class="text-sm text-gray-600 hover:text-pink-600">Riwayat</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto p-4">
+    <!-- quick status card -->
+    <section class="mt-4">
+      <div class="bg-gradient-to-r from-pink-50 to-white p-4 rounded-2xl shadow-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-sm text-gray-500">Status Hari Ini</div>
+            <div id="statusBadge" class="mt-1 inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Normal</div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-gray-400">Terakhir diperbarui</div>
+            <div id="lastUpdated" class="text-sm text-gray-600">-</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- quick actions -->
+    <section class="mt-4 grid grid-cols-2 gap-3">
+      <a href="pemantauan.html" class="block bg-white p-4 rounded-xl shadow hover:shadow-md">
+        <div class="text-pink-600 text-2xl">❤</div>
+        <div class="font-semibold mt-2">Isi Pemantauan</div>
+        <div class="text-sm text-gray-400 mt-1">Catat gejala & tanda vital</div>
+      </a>
+      <a href="reminder.html" class="block bg-white p-4 rounded-xl shadow hover:shadow-md">
+        <div class="text-pink-600 text-2xl">⏰</div>
+        <div class="font-semibold mt-2">Pengingat</div>
+        <div class="text-sm text-gray-400 mt-1">Jadwal kontrol & obat</div>
+      </a>
+      <a href="edukasi.html" class="block bg-white p-4 rounded-xl shadow hover:shadow-md">
+        <div class="text-pink-600 text-2xl">📚</div>
+        <div class="font-semibold mt-2">Edukasi</div>
+        <div class="text-sm text-gray-400 mt-1">Tips perawatan nifas</div>
+      </a>
+      <a href="#" class="block bg-white p-4 rounded-xl shadow hover:shadow-md" onclick="alert('Fitur kontak bidan akan tersedia')">
+        <div class="text-pink-600 text-2xl">📞</div>
+        <div class="font-semibold mt-2">Kontak Bidan</div>
+        <div class="text-sm text-gray-400 mt-1">Hubungi tenaga kesehatan</div>
+      </a>
+    </section>
+
+    <!-- recent entries -->
+    <section class="mt-6">
+      <h3 class="text-sm text-gray-500 mb-2">Catatan Terbaru</h3>
+      <div id="notes" class="space-y-3">
+        <!-- JS will populate demo items -->
+      </div>
+    </section>
+
+  </main>
+
+<script>
+// Demo data stored in localStorage to simulate saved pemantauan
+const demoKey = 'nifas_demo_entries';
+if(!localStorage.getItem(demoKey)){
+  const sample = [
+    {date:'2025-09-24', note:'Perdarahan ringan, nyeri ringan', status:'Perlu Pantauan'},
+    {date:'2025-09-23', note:'ASI lancar, tidur baik', status:'Normal'}
+  ];
+  localStorage.setItem(demoKey, JSON.stringify(sample));
+}
+const entries = JSON.parse(localStorage.getItem(demoKey) || '[]');
+const notesEl = document.getElementById('notes');
+const lastUpdatedEl = document.getElementById('lastUpdated');
+const statusBadge = document.getElementById('statusBadge');
+if(entries.length>0){
+  lastUpdatedEl.textContent = entries[0].date;
+  statusBadge.textContent = entries[0].status;
+}
+entries.slice(0,3).forEach(e=>{
+  const div = document.createElement('div');
+  div.className='bg-white p-3 rounded-xl shadow-sm';
+  div.innerHTML = `<div class="flex items-center justify-between"><div class="text-sm text-gray-600">${e.date}</div><div class="text-xs text-gray-400">${e.status}</div></div><div class="mt-2 text-gray-700">${e.note}</div>`;
+  notesEl.appendChild(div);
+});
+</script>
+</body>
+</html>
